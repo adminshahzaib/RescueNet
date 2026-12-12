@@ -1,0 +1,38 @@
+/* Global styles: Tailwind + a few reusable classes so the JSX stays short and readable. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-canvas text-ink font-sans text-sm; }
+
+/* All live numbers use fixed-width digits so they never "jump" when they change. */
+.num { @apply font-mono; font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .card   { @apply bg-white border border-line rounded-md; }
+  .card-h { @apply px-3 py-2 border-b border-line text-xs font-bold uppercase tracking-wide text-ink2 flex items-center justify-between; }
+  .label  { @apply block text-xs font-semibold text-ink2 mb-1; }
+  .input  { @apply w-full border border-line rounded px-2 py-2 bg-white text-ink outline-none focus:border-ink; }
+  .input-err { @apply border-crit; }
+  .err    { @apply text-xs text-crit mt-1; }
+  .btn    { @apply inline-flex items-center justify-center gap-1 border border-line bg-white text-ink rounded px-3 py-2 text-sm font-semibold hover:bg-canvas disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-ink text-white border-ink hover:bg-slate-800; }
+  .btn-danger  { @apply bg-crit text-white border-crit hover:bg-red-800; }
+  .btn-sm { @apply px-2 py-1 text-xs; }
+  .th { @apply text-left text-xs font-bold uppercase tracking-wide text-ink2 px-3 py-2 border-b border-line bg-canvas; }
+  .td { @apply px-3 py-2 border-b border-soft align-top; }
+}
+
+/* Short highlight when a live socket event changes a row or card. */
+@keyframes flash-row  { from { background-color: #FEF9C3; } to { background-color: transparent; } }
+@keyframes flash-crit { 0%, 50%, 100% { background-color: #FEE2E2; } 25%, 75% { background-color: #FFFFFF; } }
+.flash      { animation: flash-row 1.6s ease-out; }
+.flash-crit { animation: flash-crit 2.4s linear; }
+
+/* Leaflet pins: plain labelled rectangles, easy to read on the map. */
+.pin { @apply text-[11px] font-bold text-white px-1.5 py-0.5 rounded whitespace-nowrap border border-white shadow; width: max-content; transform: translate(-50%, -50%); }
+
+/* Big tap targets for the paramedic screen (gloves, moving vehicle). */
+@layer components {
+  .btn-lg { @apply min-h-[52px] text-base w-full; }
+}
