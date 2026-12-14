@@ -1,6 +1,6 @@
 # RescueNet backend (server)
 
-Express 5 + MongoDB Atlas (Mongoose) + Socket.io. Only the code needed to run.
+Express 5 + MongoDB Atlas (Mongoose) + Socket.io. Only the code needs to run.
 
 ## Run
 ```powershell
